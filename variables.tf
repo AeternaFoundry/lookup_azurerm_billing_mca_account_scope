@@ -5,12 +5,18 @@ Required:
     - billing_account_name
     - billing_profile_name
     - invoice_section_name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     billing_account_name = string
     billing_profile_name = string
     invoice_section_name = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
